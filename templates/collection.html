@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Pokédex</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <h1>DataDex</h1>
+  <form action="/breaches" method="get">
+    <input type="text" name="nom" value="{{.Recherche}}" placeholder="Nom de la fuite">
+    <button type="submit">Rechercher</button>
+  </form>
+  <ul class="liste">
+    {{range .Breaches}}
+    <li>
+      <a href="/breaches/{{.Name}}">
+        <img src="{{.LogoPath}}" alt="{{.Name}}">
+        <small>{{printf "#%03d" .PwnCount}}</small>
+        <span>{{.Name}}</span>
+      </a>
+    </li>
+    {{else}}
+    {{if .Recherche}}
+    <li>Aucun Fuites ne correspond à « {{.Recherche}} ».</li>
+    {{else}}
+    <li>Aucunes Fuites à afficher.</li>
+    {{end}}
+    {{end}}
+  </ul>
+
+  <footer>Données fournies par HaveiBeenPwned (https://haveibeenpwned.com/)</footer>
+</body>
+</html>

@@ -1,0 +1,50 @@
+package controllers
+
+import (
+	"errors"
+	"log"
+	"net/http"
+
+	"datadex/api"
+	"datadex/helpers"
+	"datadex/models"
+)
+
+func PageCollection(w http.ResponseWriter, r *http.Request) {
+	liste, err := api.GetAllBreach()
+	if err != nil {
+		afficherErreur(w, err)
+		return
+	}
+	donnees := map[string]any{"Breaches": liste}
+	helpers.Afficher(w, "collection.html", http.StatusOK, donnees) // je remplis list.html avec la liste & jl'envoie au visiteur
+}
+
+func PageDetail(w http.ResponseWriter, r *http.Request) {
+	p, err := api.GetOneBreach(r.PathValue("Name"))
+	if err != nil {
+		afficherErreur(w, err)
+		return
+	}
+	helpers.Afficher(w, "resource.html", http.StatusOK, p)
+}
+
+func afficherErreur(w http.ResponseWriter, err error) {
+	log.Println("erreur :", err)
+	code := http.StatusServiceUnavailable
+	message := "Service momentanément indisponible."
+	if errors.Is(err, models.ErrBadRequest) {
+		code = http.StatusBadRequest
+		message = "Paramètre de fuite invalide."
+	} else if errors.Is(err, models.ErrNotFound) {
+		code = http.StatusNotFound
+		message = "Cette fuite n'existe pas."
+	}
+	donnees := map[string]any{"Code": code, "Message": message}
+	helpers.Afficher(w, "error.html", code, donnees)
+}
+
+func PageInconnue(w http.ResponseWriter, r *http.Request) {
+	donnees := map[string]any{"Code": http.StatusNotFound, "Message": "Cette page n'existe pas."}
+	helpers.Afficher(w, "error.html", http.StatusNotFound, donnees)
+}
