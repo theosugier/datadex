@@ -4,8 +4,8 @@ import (
 	"log"
 	"net/http"
 
-	"pokedex/helpers"
-	"pokedex/routes"
+	"datadex/helpers"
+	"datadex/routes"
 )
 
 func main() {
