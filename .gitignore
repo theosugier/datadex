@@ -1,0 +1,19 @@
+# Binaires
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+datadex
+
+# Secrets
+.env
+*.token
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
