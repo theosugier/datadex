@@ -2,10 +2,11 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <title>Pokédex</title>
+  <title>DataDex</title>
   <link rel="stylesheet" href="/static/css/style.css">
 </head>
 <body>
+  {{template "header"}}
   <h1>DataDex</h1>
   <form action="/breaches" method="get">
     <input type="text" name="nom" value="{{.Recherche}}" placeholder="Nom de la fuite">
@@ -29,6 +30,6 @@
     {{end}}
   </ul>
 
-  <footer>Données fournies par HaveiBeenPwned (https://haveibeenpwned.com/)</footer>
+  {{template "footer"}}
 </body>
 </html>

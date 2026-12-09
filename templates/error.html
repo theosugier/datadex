@@ -2,13 +2,14 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <title>Erreur {{.Code}} - Pokédex</title>
+  <title>Erreur {{.Code}} - DataDex</title>
   <link rel="stylesheet" href="/static/css/style.css">
 </head>
 <body>
+  {{template "header"}}
   <h1>Erreur {{.Code}}</h1>
   <p>{{.Message}}</p>
   <a href="/breaches">Retour à la liste</a>
-  <footer>Données fournies par Have I Been Pwned (https://haveibeenpwned.com)</footer>
+  {{template "footer"}}
 </body>
 </html>

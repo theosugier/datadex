@@ -6,6 +6,7 @@
   <link rel="stylesheet" href="/static/css/style.css">
 </head>
 <body>
+  {{template "header"}}
   <h1>{{.Title}}</h1>
   <a href="/breaches">Retour à la liste</a>
   <img src="{{.LogoPath}}" alt="{{.Name}}">
@@ -19,6 +20,6 @@
     <li>{{.}}</li>
     {{end}}
   </ul>
-  <footer>Données fournies par Have I Been Pwned (https://haveibeenpwned.com)</footer>
+  {{template "footer"}}
 </body>
 </html>
