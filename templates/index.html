@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>DataDex - Accueil</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  {{template "header"}}
+  <h1>DataDex</h1>
+  <p>Chaque année, des millions de comptes sont exposés lors de fuites de données : des pirates accèdent aux bases d'un site, puis publient les emails, mots de passe ou numéros de téléphone qu'ils ont volés.</p>
+  <p>DataDex recense ces fuites à partir des données de Have I Been Pwned : le nom du site touché, la date de la fuite, le nombre de comptes concernés et les types de données exposées.</p>
+  <h2>Ce que vous pouvez faire</h2>
+  <ul>
+    <li>Parcourir toutes les fuites connues</li>
+    <li>Rechercher une fuite par son nom ou son domaine</li>
+    <li>Filtrer par date, type de données ou statut de vérification</li>
+    <li>Garder vos fuites importantes dans vos favoris</li>
+  </ul>
+  <a href="/breaches">Voir les fuites</a>
+  {{template "footer"}}
+</body>
+</html>
