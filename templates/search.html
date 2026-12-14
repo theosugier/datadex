@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Recherche - DataDex</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  {{template "header"}}
+  <h1>Rechercher une fuite</h1>
+  <form action="/search" method="get">
+    <input type="text" name="nom" value="{{.Recherche}}" placeholder="Nom ou domaine (ex. adobe, .fr)">
+    <button type="submit">Rechercher</button>
+  </form>
+  {{if .Recherche}}
+  <p>Résultats pour « {{.Recherche}} » :</p>
+  {{end}}
+  <ul class="liste">
+    {{range .Fuites}}
+    <li>
+      <a href="/breaches/{{.Name}}">
+        <img src="{{.LogoPath}}" alt="{{.Name}}">
+        <span>{{.Title}}</span>
+        <small>{{.Domain}} - {{.PwnCount}} comptes</small>
+      </a>
+    </li>
+    {{else}}
+    <li>Aucune fuite ne correspond à « {{.Recherche}} ».</li>
+    {{end}}
+  </ul>
+  {{template "footer"}}
+</body>
+</html>
