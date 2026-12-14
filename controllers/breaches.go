@@ -17,8 +17,14 @@ func PageCollection(w http.ResponseWriter, r *http.Request) {
 		afficherErreur(w, err)
 		return
 	}
-	donnees := map[string]any{"Breaches": liste}
-	helpers.Afficher(w, "collection.html", http.StatusOK, donnees) // je remplis list.html avec la liste & jl'envoie au visiteur
+	annee := r.URL.Query().Get("annee")
+	types := r.URL.Query().Get("type")
+	verif := r.URL.Query().Get("verif") == "on"
+	liste = services.RechercherFiltre(annee, liste)
+	liste = services.RechercherType(types, liste)
+	liste = services.RechercherVerif(verif, liste)
+	donnees := map[string]any{"Breaches": liste, "Annee": annee, "Type": types, "Verifier": verif}
+	helpers.Afficher(w, "collection.html", http.StatusOK, donnees)
 }
 
 func PageDetail(w http.ResponseWriter, r *http.Request) {
