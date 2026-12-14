@@ -38,3 +38,20 @@ func RechercherFiltre(nom string, liste []models.Breach) []models.Breach {
 	}
 	return trouves
 }
+
+func RechercherType(nom string, liste []models.Breach) []models.Breach {
+	nom = strings.TrimSpace(nom)
+	if nom == "" {
+		return liste
+	}
+	var trouves []models.Breach
+	for _, p := range liste {
+		for _, donnee := range p.DataClasses {
+			if nom == donnee {
+				trouves = append(trouves, p)
+				break
+			}
+		}
+	}
+	return trouves
+}
