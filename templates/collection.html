@@ -9,8 +9,12 @@
   {{template "header"}}
   <h1>DataDex</h1>
   <form action="/breaches" method="get">
-    <input type="text" name="nom" value="{{.Recherche}}" placeholder="Nom de la fuite">
-    <button type="submit">Rechercher</button>
+    <input type="text" name="annee" value="{{.Annee}}" placeholder="Année (ex. 2019)">
+    <label>
+      <input type="checkbox" name="verif" {{if .Verifier}}checked{{end}}>
+      Fuites vérifiées uniquement
+    </label>
+    <button type="submit">Filtrer</button>
   </form>
   <ul class="liste">
     {{range .Breaches}}
