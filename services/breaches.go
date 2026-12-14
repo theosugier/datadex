@@ -55,3 +55,16 @@ func RechercherType(nom string, liste []models.Breach) []models.Breach {
 	}
 	return trouves
 }
+
+func RechercherVerif(verif bool, liste []models.Breach) []models.Breach {
+	if !verif {
+		return liste
+	}
+	var trouves []models.Breach
+	for _, p := range liste {
+		if p.IsVerified  {
+			trouves = append(trouves, p)
+		}
+	}
+	return trouves
+}
