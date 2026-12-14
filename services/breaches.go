@@ -24,3 +24,17 @@ func RechercherBreaches(nom string) ([]models.Breach, error) {
 	}
 	return trouves, nil
 }
+
+func RechercherFiltre(nom string, liste []models.Breach) []models.Breach {
+	nom = strings.TrimSpace(nom)
+	if nom == "" {
+		return liste
+	}
+	var trouves []models.Breach
+	for _, p := range liste {
+		if strings.HasPrefix(p.BreachDate, nom) {
+			trouves = append(trouves, p)
+		}
+	}
+	return trouves
+}
