@@ -8,6 +8,7 @@ import (
 	"datadex/api"
 	"datadex/helpers"
 	"datadex/models"
+	"datadex/services"
 )
 
 func PageCollection(w http.ResponseWriter, r *http.Request) {
@@ -47,4 +48,15 @@ func afficherErreur(w http.ResponseWriter, err error) {
 func PageInconnue(w http.ResponseWriter, r *http.Request) {
 	donnees := map[string]any{"Code": http.StatusNotFound, "Message": "Cette page n'existe pas."}
 	helpers.Afficher(w, "error.html", http.StatusNotFound, donnees)
+}
+
+func PageRecherche(w http.ResponseWriter, r *http.Request) {
+	recherche := r.URL.Query().Get("nom")
+	liste, err := services.RechercherBreaches(recherche)
+	if err != nil {
+		afficherErreur(w, err)
+		return
+	}
+	donnees := map[string]any{"Fuites": liste, "Recherche": recherche}
+	helpers.Afficher(w, "search.html", http.StatusOK, donnees)
 }
