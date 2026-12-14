@@ -1,0 +1,26 @@
+package services
+
+import (
+	"strings"
+
+	"datadex/api"
+	"datadex/models"
+)
+
+func RechercherBreaches(nom string) ([]models.Breach, error) {
+	liste, err := api.GetAllBreach()
+	if err != nil {
+		return nil, err
+	}
+	nom = strings.ToLower(strings.TrimSpace(nom))
+	if nom == "" {
+		return liste, nil
+	}
+	var trouves []models.Breach
+	for _, p := range liste {
+		if strings.Contains(strings.ToLower(p.Title), nom) || strings.Contains(strings.ToLower(p.Domain), nom) {
+			trouves = append(trouves, p)
+		}
+	}
+	return trouves, nil
+}
