@@ -13,6 +13,7 @@ func Routeur() *http.ServeMux {
 	mux.HandleFunc("GET /{$}", controllers.PageAccueil)
 	mux.HandleFunc("GET /about", controllers.PageAPropos)
 	mux.Handle("GET /static/", http.StripPrefix("/static/", http.FileServer(http.Dir("assets"))))
+	mux.HandleFunc("GET /search", controllers.PageRecherche)
 	mux.HandleFunc("/", controllers.PageInconnue)
 	return mux
 }
