@@ -1,10 +1,10 @@
 package services
 
 import (
-	"strings"
-
 	"datadex/api"
 	"datadex/models"
+	"strconv"
+	"strings"
 )
 
 func RechercherBreaches(nom string) ([]models.Breach, error) {
@@ -79,4 +79,15 @@ func Paginer(page int, taille int, liste []models.Breach) []models.Breach {
 		fin = len(liste)
 	}
 	return liste[debut:fin]
+}
+
+func LirePage(texte string) (int, error) {
+	if texte == "" {
+		return 1, nil
+	}
+	page, err := strconv.Atoi(texte)
+	if err != nil || page <= 0 {
+		return 0, models.ErrBadRequest
+	}
+	return page, nil
 }
