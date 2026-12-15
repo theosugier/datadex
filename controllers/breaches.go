@@ -28,7 +28,7 @@ func PageCollection(w http.ResponseWriter, r *http.Request) {
 	liste = services.RechercherFiltre(annee, liste)
 	liste = services.RechercherType(types, liste)
 	liste = services.RechercherVerif(verif, liste)
-	donnees := map[string]any{"Breaches": liste, "Annee": annee, "Type": types, "Verifier": verif, "Étiquette": allTypes}
+	donnees := map[string]any{"Breaches": liste, "Annee": annee, "Type": types, "Verifier": verif, "DataClasses": allTypes}
 	helpers.Afficher(w, "collection.html", http.StatusOK, donnees)
 }
 

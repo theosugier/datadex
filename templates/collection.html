@@ -10,6 +10,12 @@
   <h1>DataDex</h1>
   <form action="/breaches" method="get">
     <input type="text" name="annee" value="{{.Annee}}" placeholder="Année (ex. 2019)">
+    <select name="type">
+      <option value="">Tous les types</option>
+      {{range .DataClasses}}
+      <option value="{{.}}" {{if eq . $.Type}}selected{{end}}>{{.}}</option>
+      {{end}}
+    </select>
     <label>
       <input type="checkbox" name="verif" {{if .Verifier}}checked{{end}}>
       Fuites vérifiées uniquement
