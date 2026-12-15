@@ -27,16 +27,12 @@
     <li>
       <a href="/breaches/{{.Name}}">
         <img src="{{.LogoPath}}" alt="{{.Name}}">
-        <small>{{printf "#%03d" .PwnCount}}</small>
+        <small>{{.PwnCount}} comptes</small>
         <span>{{.Name}}</span>
       </a>
     </li>
     {{else}}
-    {{if .Recherche}}
-    <li>Aucun Fuites ne correspond à « {{.Recherche}} ».</li>
-    {{else}}
-    <li>Aucunes Fuites à afficher.</li>
-    {{end}}
+    <li>Aucune fuite ne correspond à ces filtres.</li>
     {{end}}
   </ul>
 
