@@ -62,9 +62,21 @@ func RechercherVerif(verif bool, liste []models.Breach) []models.Breach {
 	}
 	var trouves []models.Breach
 	for _, p := range liste {
-		if p.IsVerified  {
+		if p.IsVerified {
 			trouves = append(trouves, p)
 		}
 	}
 	return trouves
+}
+
+func Paginer(page int, taille int, liste []models.Breach) []models.Breach {
+	debut := (page - 1) * taille
+	fin := debut + taille
+	if debut >= len(liste) {
+		return nil
+	}
+	if fin > len(liste) {
+		fin = len(liste)
+	}
+	return liste[debut:fin]
 }
