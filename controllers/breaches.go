@@ -28,7 +28,20 @@ func PageCollection(w http.ResponseWriter, r *http.Request) {
 	liste = services.RechercherFiltre(annee, liste)
 	liste = services.RechercherType(types, liste)
 	liste = services.RechercherVerif(verif, liste)
-	donnees := map[string]any{"Breaches": liste, "Annee": annee, "Type": types, "Verifier": verif, "DataClasses": allTypes}
+	pageTexte := r.URL.Query().Get("page")
+	page, err := services.LirePage(pageTexte)
+	if err != nil {
+		afficherErreur(w, err)
+		return
+	}
+	tailleTexte := r.URL.Query().Get("taille")
+	taille, err := services.LireTaille(tailleTexte)
+	if err != nil {
+		afficherErreur(w, err)
+		return
+	}
+	liste = services.Paginer(page, taille, liste)
+	donnees := map[string]any{"Breaches": liste, "Annee": annee, "Type": types, "Verifier": verif, "DataClasses": allTypes, "Page": page, "Taille": taille}
 	helpers.Afficher(w, "collection.html", http.StatusOK, donnees)
 }
 
