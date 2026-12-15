@@ -91,3 +91,14 @@ func LirePage(texte string) (int, error) {
 	}
 	return page, nil
 }
+
+func LireTaille(texte string) (int, error) {
+	if texte == "" {
+		return 20, nil
+	}
+	taille, err := strconv.Atoi(texte)
+	if err != nil || taille != 10 && taille != 20 && taille != 30 {
+		return 0, models.ErrBadRequest
+	}
+	return taille, nil
+}
