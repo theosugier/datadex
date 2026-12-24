@@ -16,6 +16,11 @@
       <option value="{{.}}" {{if eq . $.Type}}selected{{end}}>{{.}}</option>
       {{end}}
     </select>
+    <select name="taille">
+      <option value="10" {{if eq .Taille 10}}selected{{end}}>10 par page</option>
+      <option value="20" {{if eq .Taille 20}}selected{{end}}>20 par page</option>
+      <option value="30" {{if eq .Taille 30}}selected{{end}}>30 par page</option>
+    </select>
     <label>
       <input type="checkbox" name="verif" {{if .Verifier}}checked{{end}}>
       Fuites vérifiées uniquement
@@ -35,7 +40,9 @@
     <li>Aucune fuite ne correspond à ces filtres.</li>
     {{end}}
   </ul>
-
+  <nav class="pagination">
+    <span>Page {{.Page}} / {{.NbPages}}</span>
+  </nav>
   {{template "footer"}}
 </body>
 </html>
