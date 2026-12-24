@@ -40,9 +40,17 @@
     <li>Aucune fuite ne correspond à ces filtres.</li>
     {{end}}
   </ul>
+  {{if .NbPages}}
   <nav class="pagination">
+    {{if gt .Page 1}}
+    <a href="/breaches?page={{.PagePrec}}&taille={{.Taille}}&annee={{.Annee}}&type={{.Type}}{{if .Verifier}}&verif=on{{end}}">← Précédent</a>
+    {{end}}
     <span>Page {{.Page}} / {{.NbPages}}</span>
+    {{if lt .Page .NbPages}}
+    <a href="/breaches?page={{.PageSuiv}}&taille={{.Taille}}&annee={{.Annee}}&type={{.Type}}{{if .Verifier}}&verif=on{{end}}">Suivant →</a>
+    {{end}}
   </nav>
+  {{end}}
   {{template "footer"}}
 </body>
 </html>
