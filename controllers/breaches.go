@@ -40,9 +40,11 @@ func PageCollection(w http.ResponseWriter, r *http.Request) {
 		afficherErreur(w, err)
 		return
 	}
-	nbPages := (len(liste) + taille - 1) / taille 
+	nbPages := (len(liste) + taille - 1) / taille
+	pagePrec := page - 1
+	pageSuiv := page + 1
 	liste = services.Paginer(page, taille, liste)
-	donnees := map[string]any{"Breaches": liste, "Annee": annee, "Type": types, "Verifier": verif, "DataClasses": allTypes, "Page": page, "Taille": taille, "NbPages": nbPages}
+	donnees := map[string]any{"Breaches": liste, "Annee": annee, "Type": types, "Verifier": verif, "DataClasses": allTypes, "Page": page, "Taille": taille, "NbPages": nbPages, "PagePrec": pagePrec, "PageSuiv": pageSuiv}
 	helpers.Afficher(w, "collection.html", http.StatusOK, donnees)
 }
 
