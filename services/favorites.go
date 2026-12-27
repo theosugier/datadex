@@ -28,3 +28,17 @@ func EcrireFavoris(favoris []string) error {
 	}
 	return os.WriteFile("data/favorites.json", contenu,0644)
 }
+
+func AjouterFavori(nom string) error {
+	favoris, err := LireFavoris()
+	if err != nil {
+		return err
+	}
+	for _, f := range favoris {
+		if f == nom {
+			return nil
+		}
+	}
+	favoris = append(favoris, nom)
+	return EcrireFavoris(favoris)
+}
