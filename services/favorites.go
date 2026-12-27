@@ -42,3 +42,17 @@ func AjouterFavori(nom string) error {
 	favoris = append(favoris, nom)
 	return EcrireFavoris(favoris)
 }
+
+func RetirerFavori(nom string) error {
+	favoris, err := LireFavoris()
+	if err != nil {
+		return err
+	}
+	resultat := []string{}
+	for _, f := range favoris {
+		if f != nom {
+			resultat = append(resultat, f)
+		}
+	}
+	return EcrireFavoris(resultat)
+}
