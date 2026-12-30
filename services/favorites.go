@@ -1,10 +1,10 @@
 package services
 
 import (
+	"datadex/models"
 	"encoding/json"
 	"os"
 )
-
 
 func LireFavoris() ([]string, error) {
 
@@ -12,11 +12,11 @@ func LireFavoris() ([]string, error) {
 
 	contenu, err := os.ReadFile("data/favorites.json")
 	if err != nil {
-        return nil, err
+		return nil, err
 	}
 	err = json.Unmarshal(contenu, &favoris)
 	if err != nil {
-        return nil, err
+		return nil, err
 	}
 	return favoris, nil
 }
@@ -24,9 +24,9 @@ func LireFavoris() ([]string, error) {
 func EcrireFavoris(favoris []string) error {
 	contenu, err := json.Marshal(favoris)
 	if err != nil {
-        return err
+		return err
 	}
-	return os.WriteFile("data/favorites.json", contenu,0644)
+	return os.WriteFile("data/favorites.json", contenu, 0644)
 }
 
 func AjouterFavori(nom string) error {
@@ -55,4 +55,18 @@ func RetirerFavori(nom string) error {
 		}
 	}
 	return EcrireFavoris(resultat)
+}
+
+func FiltrerFavoris(noms []string, liste []models.Breach) []models.Breach {
+	var resultat []models.Breach
+
+	for _, p := range liste {
+		for _, nom := range noms {
+			if p.Name == nom {
+				resultat = append(resultat, p)
+				break
+			}
+		}
+	}
+	return resultat
 }
